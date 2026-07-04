@@ -1,0 +1,16 @@
+{
+  "version": "0.12.5.dev0",
+  "integration_state_schema": 1,
+  "installed_integrations": [
+    "claude"
+  ],
+  "integration_settings": {
+    "claude": {
+      "skills_directory": ".agents/skills",
+      "skills_loaded_via": "Skill",
+      "hooks_config": ".claude/settings.json"
+    }
+  },
+  "integration": "claude",
+  "default_integration": "claude"
+}

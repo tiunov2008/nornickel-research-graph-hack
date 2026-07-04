@@ -1,0 +1,9 @@
+# Local secrets are mounted by `docker-compose.yml` via `env_file: ../../.env`.
+# Keep the agent container lean — drop caches, build artefacts, and any
+# other files that are not part of the runtime image.
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+uploads/

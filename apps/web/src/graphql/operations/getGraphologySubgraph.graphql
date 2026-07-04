@@ -1,0 +1,26 @@
+query GetGraphologySubgraph($type: String!, $id: ID!, $depth: Int) {
+  getGraphologySubgraph(type: $type, id: $id, depth: $depth) {
+    nodes {
+      key
+      attributes {
+        id
+        type
+        label
+        description
+        highlighted
+      }
+    }
+    edges {
+      key
+      source
+      target
+      attributes {
+        id
+        type
+        label
+        confidence
+        highlighted
+      }
+    }
+  }
+}

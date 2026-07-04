@@ -1,0 +1,67 @@
+CREATE CONSTRAINT material_id_unique IF NOT EXISTS
+FOR (n:Material)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT process_id_unique IF NOT EXISTS
+FOR (n:Process)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT equipment_id_unique IF NOT EXISTS
+FOR (n:Equipment)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT property_id_unique IF NOT EXISTS
+FOR (n:Property)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT experiment_id_unique IF NOT EXISTS
+FOR (n:Experiment)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT publication_id_unique IF NOT EXISTS
+FOR (n:Publication)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT expert_id_unique IF NOT EXISTS
+FOR (n:Expert)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT facility_id_unique IF NOT EXISTS
+FOR (n:Facility)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT uploaded_file_id_unique IF NOT EXISTS
+FOR (n:UploadedFile)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT graph_change_id_unique IF NOT EXISTS
+FOR (n:GraphChange)
+REQUIRE n.id IS UNIQUE;
+
+CREATE CONSTRAINT uses_material_id_unique IF NOT EXISTS
+FOR ()-[r:USES_MATERIAL]-()
+REQUIRE r.id IS UNIQUE;
+
+CREATE CONSTRAINT operates_at_condition_id_unique IF NOT EXISTS
+FOR ()-[r:OPERATES_AT_CONDITION]-()
+REQUIRE r.id IS UNIQUE;
+
+CREATE CONSTRAINT produces_output_id_unique IF NOT EXISTS
+FOR ()-[r:PRODUCES_OUTPUT]-()
+REQUIRE r.id IS UNIQUE;
+
+CREATE CONSTRAINT described_in_id_unique IF NOT EXISTS
+FOR ()-[r:DESCRIBED_IN]-()
+REQUIRE r.id IS UNIQUE;
+
+CREATE CONSTRAINT validated_by_id_unique IF NOT EXISTS
+FOR ()-[r:VALIDATED_BY]-()
+REQUIRE r.id IS UNIQUE;
+
+CREATE CONSTRAINT contradicts_id_unique IF NOT EXISTS
+FOR ()-[r:CONTRADICTS]-()
+REQUIRE r.id IS UNIQUE;
+
+CREATE CONSTRAINT affected_entity_id_unique IF NOT EXISTS
+FOR ()-[r:AFFECTED_ENTITY]-()
+REQUIRE r.id IS UNIQUE;

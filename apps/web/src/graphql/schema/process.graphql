@@ -1,0 +1,21 @@
+type Process @node {
+  id: ID!
+  name: String!
+  description: String
+  processType: String
+  temperature: Float
+  pressure: Float
+  duration: Float
+  medium: String
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  experiments: [Experiment!]!
+    @relationship(type: "OPERATES_AT_CONDITION", properties: "EvidenceProperties", direction: IN)
+  materials: [Material!]!
+    @relationship(type: "USES_MATERIAL", properties: "EvidenceProperties", direction: OUT)
+  facilities: [Facility!]!
+    @relationship(type: "OPERATES_AT_CONDITION", properties: "EvidenceProperties", direction: OUT)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}

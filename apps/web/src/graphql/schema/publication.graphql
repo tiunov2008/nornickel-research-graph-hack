@@ -1,0 +1,23 @@
+type Publication @node {
+  id: ID!
+  title: String!
+  authors: [String!]
+  year: Int
+  doi: String
+  url: String
+  fileKey: String
+  s3Bucket: String
+  s3ObjectKey: String
+  sourceType: String
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  describedExperiments: [Experiment!]!
+    @relationship(type: "DESCRIBED_IN", properties: "EvidenceProperties", direction: IN)
+  uploadedFiles: [UploadedFile!]!
+    @relationship(type: "DESCRIBED_IN", properties: "EvidenceProperties", direction: IN)
+  validators: [Expert!]!
+    @relationship(type: "VALIDATED_BY", properties: "EvidenceProperties", direction: OUT)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}

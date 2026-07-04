@@ -1,0 +1,16 @@
+type Facility @node {
+  id: ID!
+  name: String!
+  location: String
+  facilityType: String
+  description: String
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  processes: [Process!]!
+    @relationship(type: "OPERATES_AT_CONDITION", properties: "EvidenceProperties", direction: IN)
+  equipment: [Equipment!]!
+    @relationship(type: "OPERATES_AT_CONDITION", properties: "EvidenceProperties", direction: IN)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}

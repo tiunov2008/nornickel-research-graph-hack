@@ -1,0 +1,15 @@
+type Equipment @node {
+  id: ID!
+  name: String!
+  description: String
+  equipmentType: String
+  manufacturer: String
+  facilityName: String
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  facilities: [Facility!]!
+    @relationship(type: "OPERATES_AT_CONDITION", properties: "EvidenceProperties", direction: OUT)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}

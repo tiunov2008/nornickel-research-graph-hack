@@ -1,0 +1,9 @@
+query SearchEntities($query: String!, $types: [String!], $limit: Int) {
+  searchEntities(query: $query, types: $types, limit: $limit) {
+    id
+    type
+    label
+    description
+    score
+  }
+}

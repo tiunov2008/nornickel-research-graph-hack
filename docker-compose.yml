@@ -1,0 +1,118 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: nornickel-research-graph-web
+    restart: unless-stopped
+    env_file:
+      # Single source of truth for local secrets - see `/.env.example`.
+      - ./.env
+    environment:
+      NEO4J_URI: ${WEB_NEO4J_URI:-bolt://neo4j:7687}
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-nornickel}
+      AGENT_BASE_URL: ${WEB_AGENT_BASE_URL:-http://assistant_agent:8067}
+      INGEST_BASE_URL: ${WEB_INGEST_BASE_URL:-http://ingest_agent:8000}
+    ports:
+      - "${WEB_PORT:-3067}:3067"
+    volumes:
+      # Mounted for parity with the local Next.js config loader; values
+      # also enter the process through `env_file` and overrides above.
+      - ./.env:/app/.env:ro
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3067/api/graphql',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:'{ __typename }'})}).then((r)=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  neo4j:
+    image: neo4j:5.26.28-community
+    container_name: nornickel-research-graph-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/nornickel}
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u \"$${NEO4J_AUTH%%/*}\" -p \"$${NEO4J_AUTH#*/}\" 'RETURN 1'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  assistant_agent:
+    build:
+      context: .
+      dockerfile: apps/agents/assistant_agent/Dockerfile
+    container_name: nornickel-research-graph-assistant-agent
+    command: ["python", "-m", "assistant_agent.app.main"]
+    restart: unless-stopped
+    env_file:
+      # Single source of truth for local secrets — see `/.env.example`.
+      - ./.env
+    volumes:
+      # Mount the repo-root `.env` so `load_dotenv(...)` inside the
+      # container can resolve it from any working directory. The values
+      # are also pushed into the process via `env_file` above, so this is
+      # strictly defensive — but the agent source code still tries
+      # `load_dotenv` for parity with the local launch path.
+      - ./.env:/app/.env:ro
+    environment:
+      WEB_API_BASE_URL: ${ASSISTANT_AGENT_WEB_API_BASE_URL:-http://web:3067}
+      GRAPHQL_ENDPOINT: ${ASSISTANT_AGENT_GRAPHQL_ENDPOINT:-http://web:3067/api/graphql}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8067/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  ingest_agent:
+    build:
+      context: .
+      dockerfile: apps/agents/ingest_agent/Dockerfile
+    container_name: nornickel-research-graph-ingest-agent
+    command: ["python", "-m", "ingest_agent.main"]
+    restart: unless-stopped
+    env_file:
+      # Single source of truth for local secrets — see `/.env.example`.
+      - ./.env
+    environment:
+      GRAPHQL_ENDPOINT: ${INGEST_GRAPHQL_ENDPOINT:-http://web:3067/api/graphql}
+      GRAPHQL_TOKEN: ${INGEST_GRAPHQL_TOKEN:-}
+      DEDUP_MATCH_THRESHOLD: ${INGEST_DEDUP_MATCH_THRESHOLD:-0.7}
+      INGEST_UPLOAD_DIR: ${INGEST_UPLOAD_DIR:-/data/uploads}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes:
+      - ingest_uploads:/data/uploads
+      - ./.env:/app/.env:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  neo4j_data:
+  ingest_uploads:

@@ -1,0 +1,217 @@
+type EntitySearchResult {
+  id: ID!
+  type: String!
+  label: String!
+  description: String
+  score: Float
+}
+
+type SourceReference {
+  id: ID
+  label: String
+  url: String
+  sourceLocator: String
+  sourceText: String
+}
+
+type EntityGraphPayload {
+  entity: String
+  nodes: [GraphologyNode!]
+  edges: [GraphologyEdge!]
+  highlightedNodeIds: [ID!]
+  highlightedEdgeIds: [ID!]
+  sources: [SourceReference!]
+}
+
+type ExperimentSearchPayload {
+  experiments: [Experiment!]
+  sources: [SourceReference!]
+}
+
+type ExperimentComparisonPayload {
+  experimentA: Experiment
+  experimentB: Experiment
+  commonFields: [String!]
+  differences: [String!]
+  effectDelta: Float
+  nodes: [GraphologyNode!]
+  edges: [GraphologyEdge!]
+  highlightedNodeIds: [ID!]
+  highlightedEdgeIds: [ID!]
+  sources: [SourceReference!]
+}
+
+type GraphologyNodeAttributes {
+  id: ID!
+  type: String!
+  label: String!
+  description: String
+  highlighted: Boolean
+}
+
+type GraphologyNode {
+  key: ID!
+  attributes: GraphologyNodeAttributes!
+}
+
+type GraphologyEdgeAttributes {
+  id: ID!
+  type: String!
+  label: String!
+  confidence: Float
+  highlighted: Boolean
+}
+
+type GraphologyEdge {
+  key: ID!
+  source: ID!
+  target: ID!
+  attributes: GraphologyEdgeAttributes!
+}
+
+type GraphologyPayload {
+  nodes: [GraphologyNode!]!
+  edges: [GraphologyEdge!]!
+}
+
+extend type Query {
+  searchEntities(query: String!, types: [String!], limit: Int): [EntitySearchResult!]
+  findExperiments(
+    q: String
+    material: String
+    materialId: ID
+    process: String
+    processId: ID
+    equipment: String
+    equipmentId: ID
+    property: String
+    propertyId: ID
+    publication: String
+    publicationId: ID
+    expert: String
+    expertId: ID
+    facility: String
+    facilityId: ID
+    effectMin: Float
+    effectMax: Float
+    yearFrom: Int
+    yearTo: Int
+    confidenceMin: Float
+    limit: Int
+  ): ExperimentSearchPayload
+  getEntityGraph(type: String!, id: ID!, depth: Int): EntityGraphPayload
+  compareExperiments(experimentAId: ID!, experimentBId: ID!): ExperimentComparisonPayload
+  getGraphologyOverview(limit: Int): GraphologyPayload
+  getGraphologySubgraph(type: String!, id: ID!, depth: Int): GraphologyPayload
+}
+
+# -------------------------------------------------------------------------
+# Document ingestion mutations (spec 003).
+# -------------------------------------------------------------------------
+# `uploadFile` stores raw bytes via `FileStorage` (S3-compatible or local
+# filesystem) and returns the opaque handle that the caller can later attach
+# to an `ExtractionDraft`. It is intentionally kept separate from
+# `saveDocumentExtractionDraft` so the bytes round-trip can fail or retry
+# independently from the structured payload save.
+#
+# `saveDocumentExtractionDraft` persists the structured draft as JSON on an
+# `ExtractionDraft` node plus a `GraphChange` history record. The mutation
+# does NOT materialise candidate entities or relations; that is a separate
+# commit step that ships in a later bucket.
+# -------------------------------------------------------------------------
+
+input UploadFileInput {
+  fileName: String!
+  mimeType: String!
+  base64Content: String!
+  sizeBytes: BigInt
+  checksum: String
+}
+
+type UploadedFilePayload {
+  id: ID!
+  bucket: String!
+  objectKey: String!
+  sizeBytes: BigInt!
+  checksum: String!
+  uploadedAt: DateTime!
+}
+
+input ExtractedDocumentInput {
+  title: String
+  documentType: String!
+  language: String
+  year: Int
+  authors: [String!]
+  abstract: String
+  summary: String
+}
+
+input ExtractedEntityInput {
+  clientId: ID!
+  existingEntityId: ID
+  type: String!
+  label: String!
+  aliases: [String!]
+  description: String
+  confidence: Float!
+  evidence: EvidenceInput
+  attributes: JSON
+}
+
+input ExtractedRelationInput {
+  clientId: ID!
+  type: String!
+  fromClientId: ID
+  toClientId: ID
+  fromEntityId: ID
+  toEntityId: ID
+  confidence: Float!
+  evidence: EvidenceInput
+  attributes: JSON
+}
+
+input EvidenceInput {
+  page: Int
+  sectionTitle: String
+  chunkIndex: Int
+  quote: String
+  locator: String
+}
+
+input ExtractionWarningInput {
+  code: String!
+  message: String!
+  severity: String!
+  page: Int
+  chunkIndex: Int
+}
+
+input SaveDocumentExtractionDraftInput {
+  ingestionId: ID!
+  uploadedFileId: ID!
+  document: ExtractedDocumentInput!
+  entities: [ExtractedEntityInput!]!
+  relations: [ExtractedRelationInput!]!
+  warnings: [ExtractionWarningInput!]
+}
+
+type SaveDocumentExtractionDraftPayload {
+  ingestionId: ID!
+  uploadedFileId: ID!
+  status: String!
+  summary: String!
+  extractedEntityCount: Int!
+  extractedRelationCount: Int!
+  matchedEntityCount: Int!
+  newEntityCandidateCount: Int!
+  warningCount: Int!
+  savedAt: DateTime!
+}
+
+extend type Mutation {
+  uploadFile(input: UploadFileInput!): UploadedFilePayload!
+  saveDocumentExtractionDraft(
+    input: SaveDocumentExtractionDraftInput!
+  ): SaveDocumentExtractionDraftPayload!
+}

@@ -1,0 +1,17 @@
+{
+  "name": "nornickel-research-graph",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "start:web": "pnpm --filter web start",
+    "neo4j:migrate": "tsx scripts/migrate-postgres-to-neo4j.ts",
+    "neo4j:seed": "tsx scripts/seed-neo4j.ts",
+    "neo4j:validate": "tsx scripts/validate-neo4j-data.ts"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "dependencies": {
+    "tsx": "^4.23.0"
+  }
+}

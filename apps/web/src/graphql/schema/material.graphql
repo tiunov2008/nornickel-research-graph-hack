@@ -1,0 +1,16 @@
+type Material @node {
+  id: ID!
+  name: String!
+  description: String
+  composition: String
+  category: String
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  usedByExperiments: [Experiment!]!
+    @relationship(type: "USES_MATERIAL", properties: "EvidenceProperties", direction: IN)
+  usedByProcesses: [Process!]!
+    @relationship(type: "USES_MATERIAL", properties: "EvidenceProperties", direction: IN)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}

@@ -1,0 +1,37 @@
+{
+  "ai": "claude",
+  "ai_provider": "claude-code",
+  "ai_model_family": "claude-opus",
+  "ai_skills": true,
+  "feature_numbering": "sequential",
+  "here": true,
+  "integration": "claude",
+  "agent_invocation": {
+    "mechanism": "skill",
+    "command_equivalent": "/skill:speckit-{name}",
+    "skills_directory": ".agents/skills",
+    "skills_loaded_via": "Skill tool by name"
+  },
+  "hooks": {
+    "config_file": ".claude/settings.json",
+    "events": [
+      "SessionStart",
+      "PreToolUse",
+      "PostToolUse",
+      "UserPromptSubmit",
+      "Stop"
+    ],
+    "migration_note": "Codex extensions.yml hooks are not used. Claude Code hooks live in .claude/settings.json."
+  },
+  "task_tracking": {
+    "tool": "TaskCreate / TaskUpdate",
+    "replaces": "Codex/extensions scalars and PowerShell scripts",
+    "spec_artifact": "specs/<directory>/tasks.md"
+  },
+  "execution_scripts": {
+    "status": "deprecated",
+    "retained_for_reference_only": ".specify/scripts/powershell",
+    "note": "PowerShell helper scripts are kept for historical reference. Claude Code does not execute them; instead, the agent reads spec/plan/tasks directly via Read and updates via Edit/Write."
+  },
+  "spec_kit_version": "0.12.5.dev0"
+}

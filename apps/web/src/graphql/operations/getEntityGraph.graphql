@@ -1,0 +1,36 @@
+query GetEntityGraph($type: String!, $id: ID!, $depth: Int) {
+  getEntityGraph(type: $type, id: $id, depth: $depth) {
+    entity
+    highlightedNodeIds
+    highlightedEdgeIds
+    nodes {
+      key
+      attributes {
+        id
+        type
+        label
+        description
+        highlighted
+      }
+    }
+    edges {
+      key
+      source
+      target
+      attributes {
+        id
+        type
+        label
+        confidence
+        highlighted
+      }
+    }
+    sources {
+      id
+      label
+      url
+      sourceLocator
+      sourceText
+    }
+  }
+}

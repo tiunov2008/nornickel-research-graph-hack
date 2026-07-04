@@ -1,0 +1,27 @@
+{
+  "integration": "speckit",
+  "ai": "claude-code",
+  "ai_provider": "claude-code",
+  "version": "0.12.5.dev0",
+  "installed_at": "2026-07-03T00:00:00.000000+00:00",
+  "updated_at": "2026-07-03T00:00:00.000000+00:00",
+  "claude_alignment": {
+    "agent_invocation": "Skills are loaded into Claude Code session context by name when relevant. Each skill's SKILL.md is read by the agent via the Skill tool.",
+    "hooks": "Hooks defined here are informational. Production hooks for Claude Code live in .claude/settings.json (JSON, not yaml extensions).",
+    "skill_format": "YAML frontmatter with name, description, and metadata. body contains the operational instructions for the agent."
+  },
+  "files": {
+    ".specify/scripts/powershell/check-prerequisites.ps1": "deprecated-reference-claude-uses-read-tool",
+    ".specify/scripts/powershell/common.ps1": "deprecated-reference-claude-uses-read-tool",
+    ".specify/scripts/powershell/create-new-feature.ps1": "deprecated-reference-claude-uses-read-tool",
+    ".specify/scripts/powershell/setup-plan.ps1": "deprecated-reference-claude-uses-read-tool",
+    ".specify/scripts/powershell/setup-tasks.ps1": "deprecated-reference-claude-uses-read-tool",
+    ".specify/templates/checklist-template.md": "c37695297e5d3153d64f82c21223509940b13932046c7961c42d1d669516130c",
+    ".specify/templates/constitution-template.md": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+    ".specify/templates/plan-template.md": "cc7f7979cf8d8836ec26492785affd80791d3422a2b745062ec695be8c985ef7",
+    ".specify/templates/spec-template.md": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+    ".specify/templates/tasks-template.md": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842"
+  },
+  "claude_skills_directory": ".agents/skills",
+  "claude_manifest": ".specify/integrations/claude.manifest.json"
+}

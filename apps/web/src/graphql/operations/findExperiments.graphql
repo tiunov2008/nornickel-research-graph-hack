@@ -1,0 +1,66 @@
+query FindExperiments(
+  $q: String
+  $material: String
+  $materialId: ID
+  $process: String
+  $processId: ID
+  $equipment: String
+  $equipmentId: ID
+  $property: String
+  $propertyId: ID
+  $publication: String
+  $publicationId: ID
+  $expert: String
+  $expertId: ID
+  $facility: String
+  $facilityId: ID
+  $effectMin: Float
+  $effectMax: Float
+  $yearFrom: Int
+  $yearTo: Int
+  $confidenceMin: Float
+  $limit: Int
+) {
+  findExperiments(
+    q: $q
+    material: $material
+    materialId: $materialId
+    process: $process
+    processId: $processId
+    equipment: $equipment
+    equipmentId: $equipmentId
+    property: $property
+    propertyId: $propertyId
+    publication: $publication
+    publicationId: $publicationId
+    expert: $expert
+    expertId: $expertId
+    facility: $facility
+    facilityId: $facilityId
+    effectMin: $effectMin
+    effectMax: $effectMax
+    yearFrom: $yearFrom
+    yearTo: $yearTo
+    confidenceMin: $confidenceMin
+    limit: $limit
+  ) {
+    experiments {
+      id
+      label
+      title
+      result
+      conclusion
+      effectValue
+      effectDescription
+      unit
+      year
+    }
+    sources {
+      id
+      label
+      url
+      sourceLocator
+      sourceText
+    }
+  }
+}

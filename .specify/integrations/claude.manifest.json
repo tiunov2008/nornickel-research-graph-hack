@@ -1,0 +1,34 @@
+{
+  "integration": "claude",
+  "ai_provider": "claude-code",
+  "version": "0.12.5.dev0",
+  "installed_at": "2026-07-03T00:00:00.000000+00:00",
+  "updated_at": "2026-07-03T00:00:00.000000+00:00",
+  "migrated_from": {
+    "previous_integration": "codex",
+    "migration_date": "2026-07-03",
+    "rationale": "Realign Spec Kit tooling to Claude Code as the primary AI assistant for this repository. Skills are loaded by name via the Skill tool; hooks live in .claude/settings.json; PowerShell helper scripts are retained as reference but are no longer executed by Claude Code."
+  },
+  "claude_runtime": {
+    "agent": "Claude Code",
+    "model_family": "claude-opus (Claude Opus 4.8 family)",
+    "skills_directory": ".agents/skills",
+    "skills_invocation": "Skill tool by skill name (no slash required)",
+    "memory_location": "C:/Users/<user>/.claude/projects/<workspace>/memory/",
+    "memory_index": "MEMORY.md",
+    "project_memory_alias": "C:/Users/Admin777/.claude/projects/C--Users-Admin777-Desktop-MyProjects-nornickel-research-graph/memory/",
+    "hooks_config": ".claude/settings.json"
+  },
+  "files": {
+    ".agents/skills/speckit-analyze/SKILL.md": "claude-aligned-analyze",
+    ".agents/skills/speckit-clarify/SKILL.md": "claude-aligned-clarify",
+    ".agents/skills/speckit-constitution/SKILL.md": "claude-aligned-constitution",
+    ".agents/skills/speckit-implement/SKILL.md": "claude-aligned-implement",
+    ".agents/skills/speckit-converge/SKILL.md": "claude-aligned-converge",
+    ".agents/skills/speckit-plan/SKILL.md": "claude-aligned-plan",
+    ".agents/skills/speckit-checklist/SKILL.md": "claude-aligned-checklist",
+    ".agents/skills/speckit-specify/SKILL.md": "claude-aligned-specify",
+    ".agents/skills/speckit-tasks/SKILL.md": "claude-aligned-tasks",
+    ".agents/skills/speckit-taskstoissues/SKILL.md": "claude-aligned-taskstoissues"
+  }
+}

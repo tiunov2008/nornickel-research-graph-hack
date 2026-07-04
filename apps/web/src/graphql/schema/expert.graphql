@@ -1,0 +1,17 @@
+type Expert @node {
+  id: ID!
+  name: String!
+  organization: String
+  role: String
+  expertise: [String!]
+  description: String
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  validatedExperiments: [Experiment!]!
+    @relationship(type: "VALIDATED_BY", properties: "EvidenceProperties", direction: IN)
+  validatedPublications: [Publication!]!
+    @relationship(type: "VALIDATED_BY", properties: "EvidenceProperties", direction: IN)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}

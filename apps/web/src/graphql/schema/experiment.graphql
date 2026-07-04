@@ -1,0 +1,34 @@
+type Experiment @node {
+  id: ID!
+  label: String!
+  title: String
+  result: String
+  conclusion: String
+  valueBefore: Float
+  valueAfter: Float
+  effectValue: Float
+  effectDescription: String
+  unit: String
+  year: Int
+  status: String
+  confidenceLevel: Float
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  materials: [Material!]!
+    @relationship(type: "USES_MATERIAL", properties: "EvidenceProperties", direction: OUT)
+  processes: [Process!]!
+    @relationship(type: "OPERATES_AT_CONDITION", properties: "EvidenceProperties", direction: OUT)
+  outputs: [Property!]!
+    @relationship(type: "PRODUCES_OUTPUT", properties: "EvidenceProperties", direction: OUT)
+  publications: [Publication!]!
+    @relationship(type: "DESCRIBED_IN", properties: "EvidenceProperties", direction: OUT)
+  validators: [Expert!]!
+    @relationship(type: "VALIDATED_BY", properties: "EvidenceProperties", direction: OUT)
+  contradicts: [Experiment!]!
+    @relationship(type: "CONTRADICTS", properties: "EvidenceProperties", direction: OUT)
+  contradictedBy: [Experiment!]!
+    @relationship(type: "CONTRADICTS", properties: "EvidenceProperties", direction: IN)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}

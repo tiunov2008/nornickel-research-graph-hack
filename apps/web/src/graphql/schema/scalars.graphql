@@ -1,0 +1,21 @@
+# Custom scalars used across the schema.
+#
+# ``JSON`` is referenced in ``custom-queries.graphql`` (mutations like
+# ``ExtractedEntityInput.attributes``) and in ``service.graphql`` (the
+# ``ExtractionDraft.document/entities/relations/warnings`` payload
+# fields). Because ``@neo4j/graphql`` 7.x does NOT ship ``JSON`` as a
+# built-in scalar (see https://neo4j.com/docs/graphql-manual/current/
+# type-definitions/scalars/ -- the page enumerates only Int/Float/String/
+# Boolean/ID/BigInt/temporal/spatial), the field declarations fail to
+# validate with ``GraphQLError: Unknown type "JSON"`` until we declare
+# the scalar explicitly here.
+#
+# By declaring ``scalar JSON`` in ``typeDefs`` we register the name with
+# the GraphQL validator so subsequent field references resolve.
+# @neo4j/graphql treats custom scalars as opaque strings at the database
+# layer -- the Mutation resolver in
+# ``apps/web/src/graphql/resolvers/extraction-drafts.ts`` already calls
+# ``JSON.stringify(...)`` before writing and the runtime side parses
+# those columns back into objects, so we do not need an explicit
+# parser/serializer on the scalar itself: strings round-trip cleanly.
+scalar JSON

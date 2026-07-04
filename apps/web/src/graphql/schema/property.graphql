@@ -1,0 +1,14 @@
+type Property @node {
+  id: ID!
+  name: String!
+  value: Float
+  unit: String
+  propertyType: String
+  createdAt: DateTime
+  updatedAt: DateTime
+
+  producedByExperiments: [Experiment!]!
+    @relationship(type: "PRODUCES_OUTPUT", properties: "EvidenceProperties", direction: IN)
+  graphChanges: [GraphChange!]!
+    @relationship(type: "AFFECTED_ENTITY", properties: "EvidenceProperties", direction: IN)
+}
